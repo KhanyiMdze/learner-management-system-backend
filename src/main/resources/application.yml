@@ -32,6 +32,9 @@ app:
   circuit: Amajuba Circuit
   pilot-school: Ntabankulu Secondary School
   pilot-school-code: NTB001
+  jwt:
+    secret: ${JWT_SECRET:lms-super-secret-jwt-key-change-this-in-production-32chars}
+    expiration-ms: 86400000
 
 springdoc:
   api-docs:
