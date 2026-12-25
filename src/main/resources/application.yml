@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: learner-management-system
+
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5433/lms_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:Akhuyolo@14}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+server:
+  port: 8082
+
+app:
+  name: LMS — Learner Management System
+  circuit: Amajuba Circuit
+  pilot-school: Ntabankulu Secondary School
+  pilot-school-code: NTB001
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
