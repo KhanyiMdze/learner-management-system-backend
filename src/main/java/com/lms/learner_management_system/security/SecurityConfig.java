@@ -51,6 +51,12 @@ public class SecurityConfig {
                         // User management: SUPER_ADMIN only
                         .requestMatchers("/api/users/**").hasRole("SUPER_ADMIN")
 
+                        // Resources
+                        .requestMatchers(HttpMethod.POST, "/api/resources")
+                        .hasAnyRole("SUPER_ADMIN", "CIRCUIT_MANAGER", "SCHOOL_ADMIN", "TEACHER")
+                        .requestMatchers(HttpMethod.GET, "/api/resources", "/api/resources/*").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/resources/*/download").authenticated()
+
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);

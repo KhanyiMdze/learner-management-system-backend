@@ -36,6 +36,7 @@ public class User {
     @Column(name = "student_number", length = 50)
     private String studentNumber;
 
+    @Builder.Default
     @Column(nullable = false)
     private Boolean active = true;
 
