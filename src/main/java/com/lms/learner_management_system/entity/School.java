@@ -30,6 +30,19 @@ public class School {
     @Column(name = "contact_info", length = 500)
     private String contactInfo;
 
+    @Column(length = 200)
+    private String motto;
+
+    @Column(length = 300)
+    private String address;
+
+    @Column(name = "logo_url", length = 500)
+    private String logoUrl;
+
+    @Column(name = "term_dates", columnDefinition = "TEXT")
+    private String termDates;
+
+    @Builder.Default
     @Column(nullable = false)
     private Boolean active = true;
 

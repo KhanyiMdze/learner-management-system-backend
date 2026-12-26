@@ -13,6 +13,10 @@ public class SchoolResponse {
     private String code;
     private String circuit;
     private String contactInfo;
+    private String motto;
+    private String address;
+    private String logoUrl;
+    private String termDates;
     private Boolean active;
     private LocalDateTime createdAt;
 }

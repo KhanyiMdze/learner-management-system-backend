@@ -57,6 +57,13 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/resources", "/api/resources/*").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/resources/*/download").authenticated()
 
+                        // Announcements: public read, admin/school admin write
+                        .requestMatchers(HttpMethod.GET, "/api/schools/*/announcements").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/schools/*/announcements")
+                        .hasAnyRole("SUPER_ADMIN", "CIRCUIT_MANAGER", "SCHOOL_ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/schools/*/announcements/*")
+                        .hasAnyRole("SUPER_ADMIN", "CIRCUIT_MANAGER", "SCHOOL_ADMIN")
+
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
