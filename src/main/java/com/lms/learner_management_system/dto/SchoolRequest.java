@@ -20,4 +20,15 @@ public class SchoolRequest {
 
     @Size(max = 500)
     private String contactInfo;
+
+    @Size(max = 200)
+    private String motto;
+
+    @Size(max = 300)
+    private String address;
+
+    @Size(max = 500)
+    private String logoUrl;
+
+    private String termDates;
 }

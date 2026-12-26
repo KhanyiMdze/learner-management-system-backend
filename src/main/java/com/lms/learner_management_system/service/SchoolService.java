@@ -28,6 +28,10 @@ public class SchoolService {
                 .code(request.getCode())
                 .circuit(request.getCircuit())
                 .contactInfo(request.getContactInfo())
+                .motto(request.getMotto())
+                .address(request.getAddress())
+                .logoUrl(request.getLogoUrl())
+                .termDates(request.getTermDates())
                 .active(true)
                 .build();
 
@@ -56,6 +60,10 @@ public class SchoolService {
         school.setCode(request.getCode());
         school.setCircuit(request.getCircuit());
         school.setContactInfo(request.getContactInfo());
+        school.setMotto(request.getMotto());
+        school.setAddress(request.getAddress());
+        school.setLogoUrl(request.getLogoUrl());
+        school.setTermDates(request.getTermDates());
 
         return toResponse(schoolRepository.save(school));
     }
@@ -75,6 +83,10 @@ public class SchoolService {
                 .code(school.getCode())
                 .circuit(school.getCircuit())
                 .contactInfo(school.getContactInfo())
+                .motto(school.getMotto())
+                .address(school.getAddress())
+                .logoUrl(school.getLogoUrl())
+                .termDates(school.getTermDates())
                 .active(school.getActive())
                 .createdAt(school.getCreatedAt())
                 .build();
