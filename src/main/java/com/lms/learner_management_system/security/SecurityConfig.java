@@ -43,10 +43,13 @@ public class SecurityConfig {
                         // Public read for schools (public school profile)
                         .requestMatchers(HttpMethod.GET, "/api/schools", "/api/schools/*").permitAll()
 
-                        // Admin-only writes
+                        // Admin-only writes for schools
                         .requestMatchers(HttpMethod.POST, "/api/schools").hasRole("SUPER_ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/schools/*").hasRole("SUPER_ADMIN")
                         .requestMatchers(HttpMethod.PATCH, "/api/schools/*/deactivate").hasRole("SUPER_ADMIN")
+
+                        // User management: SUPER_ADMIN only
+                        .requestMatchers("/api/users/**").hasRole("SUPER_ADMIN")
 
                         .anyRequest().authenticated()
                 )
