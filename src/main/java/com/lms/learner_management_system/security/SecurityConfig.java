@@ -40,15 +40,13 @@ public class SecurityConfig {
                                 "/actuator/health"
                         ).permitAll()
 
-                        // Public read for schools (public school profile)
+                        // Public school profile read
                         .requestMatchers(HttpMethod.GET, "/api/schools", "/api/schools/*").permitAll()
-
-                        // Admin-only writes for schools
                         .requestMatchers(HttpMethod.POST, "/api/schools").hasRole("SUPER_ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/schools/*").hasRole("SUPER_ADMIN")
                         .requestMatchers(HttpMethod.PATCH, "/api/schools/*/deactivate").hasRole("SUPER_ADMIN")
 
-                        // User management: SUPER_ADMIN only
+                        // Users
                         .requestMatchers("/api/users/**").hasRole("SUPER_ADMIN")
 
                         // Resources
@@ -57,12 +55,19 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/resources", "/api/resources/*").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/resources/*/download").authenticated()
 
-                        // Announcements: public read, admin/school admin write
+                        // Announcements
                         .requestMatchers(HttpMethod.GET, "/api/schools/*/announcements").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/schools/*/announcements")
                         .hasAnyRole("SUPER_ADMIN", "CIRCUIT_MANAGER", "SCHOOL_ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/schools/*/announcements/*")
                         .hasAnyRole("SUPER_ADMIN", "CIRCUIT_MANAGER", "SCHOOL_ADMIN")
+
+                        // Admission enquiry PDF (public)
+                        .requestMatchers(HttpMethod.POST, "/api/admissions/enquiry/pdf").permitAll()
+
+                        // Analytics
+                        .requestMatchers("/api/analytics/**")
+                        .hasAnyRole("SUPER_ADMIN", "CIRCUIT_MANAGER")
 
                         .anyRequest().authenticated()
                 )
